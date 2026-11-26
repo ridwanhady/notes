@@ -1,0 +1,8 @@
+# Netlify: builds the static site from this repo on every push to main.
+# Served at https://notes.ridwanhady.com (custom domain set in the Netlify UI).
+[build]
+  command = "python -m pip install -r requirements.txt && python scripts/build_site.py build"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"

@@ -15,7 +15,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "docs"
 SKIP_DIRS = {".obsidian", ".git", ".trash", ".venv", "build", "site", "templates", "scripts", "__pycache__"}
-SKIP_FILES = {"README.md", "requirements.txt", "mkdocs.yml", "Makefile", ".gitignore"}
+SKIP_FILES = {"README.md", "requirements.txt", "mkdocs.yml", "Makefile", ".gitignore", "netlify.toml"}
 
 WIKI = re.compile(r"(!?)\[\[([^\]|#]+)(#[^\]|]*)?(?:\|([^\]]+))?\]\]")
 # Obsidian renders a list right after a text line; Python-Markdown needs a blank line first.

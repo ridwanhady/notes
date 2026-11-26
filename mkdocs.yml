@@ -1,6 +1,7 @@
 # Static site config. Don't run mkdocs directly: use `make build` / `make serve`,
 # which first stage the vault into build/docs (see scripts/build_site.py).
 site_name: Knowledge Base
+site_url: https://notes.ridwanhady.com/
 docs_dir: build/docs
 site_dir: site
 theme:
