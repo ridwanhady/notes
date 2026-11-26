@@ -18,17 +18,21 @@ Diagrams are made with the **Obsidian Excalidraw plugin** that ships in this vau
 
 1. Command palette: *Excalidraw: Create new drawing*. New drawings go to `assets/excalidraw/`;
    name them `<note-slug>-<what>`.
-2. Embed the drawing in a note the plugin's way: `![[<note-slug>-<what>.excalidraw]]`.
-3. The plugin is set to **auto-export SVG on save**, so `<note-slug>-<what>.excalidraw.svg` is written next to the drawing.
-   Obsidian shows the live drawing; the website uses that SVG.
+2. The plugin is set to **auto-export SVG on save**, so `<note-slug>-<what>.excalidraw.svg` is written next to the drawing.
+3. Embed that SVG with a standard Markdown image, on its own line:
+   `![What it shows](assets/excalidraw/<note-slug>-<what>.excalidraw.svg)`.
+   The plugin's *insert drawing* command produces this form too (embed type: SVG, Markdown links).
+
+Standard Markdown images render everywhere: Obsidian, GitHub and the static site.
+Avoid `![[...]]` embeds and `> [!callout]` blocks in notes: they are Obsidian-only and show as raw text on GitHub.
+To change a diagram, open the `.excalidraw.md` file, edit, save; the SVG updates.
 
 Commit both the `.excalidraw.md` (editable source) and the `.excalidraw.svg` (export).
-To turn a Mermaid diagram into a drawing, open a drawing and use the *Mermaid to Excalidraw* tool from its toolbar menu.
 
 ## Static site
 
-Built with [MkDocs](https://www.mkdocs.org) and the [Material theme](https://squidfunk.github.io/mkdocs-material/). The vault is copied into `build/docs` first, converting Obsidian-only
-syntax (wikilinks; `![[*.excalidraw]]` embeds become the exported SVG); the notes themselves are never changed. Output goes to `site/`.
+Built with [MkDocs](https://www.mkdocs.org) and the [Material theme](https://squidfunk.github.io/mkdocs-material/). The vault is copied into `build/docs` first, turning `[[wikilinks]]` into
+normal links; the notes themselves are never changed. Output goes to `site/`.
 
 ```sh
 make setup   # once: creates .venv and installs requirements.txt

@@ -607,9 +607,9 @@
   "dynamicStyling": "colorful",
   "embedMarkdownCommentLinks": true,
   "embedPlaceholderImage": true,
-  "embedType": "excalidraw",
+  "embedType": "SVG",
   "embedUseExcalidrawFolder": true,
-  "embedWikiLink": true,
+  "embedWikiLink": false,
   "embeddableMarkdownDefaults": {
     "backgroundColor": "#fff",
     "backgroundMatchCanvas": false,

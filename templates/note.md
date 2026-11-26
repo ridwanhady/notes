@@ -17,7 +17,9 @@ audience: [self]
 
 ## Notes
 <!-- The main content. Diagrams: Excalidraw plugin, "Create new drawing" (saved in assets/excalidraw/,
-     name it <note-slug>-<what>), then embed it here with: ![[<note-slug>-<what>.excalidraw]] -->
+     name it <note-slug>-<what>); its SVG is auto-exported on save. Embed it on its own line with:
+     ![What it shows](assets/excalidraw/<note-slug>-<what>.excalidraw.svg) -->
+
 
 ## Gotchas
 - 

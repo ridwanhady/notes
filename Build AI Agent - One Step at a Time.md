@@ -67,16 +67,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - A chat app that calls an existing model API (e.g. Claude).
 
 **The system so far:**
-![[agent-stage-01.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> APP["Company AI app"]
->     APP --> LLM["Model API, e.g. Claude"]
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class APP,LLM new
-> ```
+![Stage 1: the system so far](assets/excalidraw/agent-stage-01.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -101,17 +93,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - Skills: packaged instructions for recurring tasks.
 
 **The system so far:**
-![[agent-stage-02.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> APP["Company AI app"]
->     PER["Persona and skills: name, scope, rules"] -.-> APP
->     APP --> LLM["Model API"]
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class PER new
-> ```
+![Stage 2: the system so far](assets/excalidraw/agent-stage-02.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -137,20 +120,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - **Citations** in every answer so users can verify.
 
 **The system so far:**
-![[agent-stage-03.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> APP["Company AI app"]
->     PER["Persona and skills"] -.-> APP
->     APP --> LLM["Model API"]
->     APP --> RAG["Retriever"]
->     RAG --> KB[("Vector store")]
->     DOCS["Company docs"] --> KB
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class RAG,KB,DOCS new
-> ```
+![Stage 3: the system so far](assets/excalidraw/agent-stage-03.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -177,22 +148,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - The app becomes an **orchestrator**: the model plans, calls tools, reads results, continues.
 
 **The system so far:**
-![[agent-stage-04.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> APP["Agent orchestrator: plans, calls tools"]
->     PER["Persona and skills"] -.-> APP
->     APP --> LLM["Model API"]
->     APP --> RAG["Retriever"]
->     RAG --> KB[("Vector store")]
->     DOCS["Company docs"] --> KB
->     APP --> TOOLS["MCP tools"]
->     TOOLS --> SYS["Internal systems"]
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class APP,TOOLS,SYS new
-> ```
+![Stage 4: the system so far](assets/excalidraw/agent-stage-04.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -225,26 +182,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - **Output:** sensitive data filter; blocks data leaving to destinations the user never asked for.
 
 **The system so far:**
-![[agent-stage-05.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC on every request"]
->     GW --> IG["Input guardrails: classifier, jailbreak, injection, PII redaction"]
->     IG --> APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> LLM["Model API"]
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store")]
->     DOCS["Company docs"] --> KB
->     APP --> TOOLS["MCP tools + per-call AuthZ, on-behalf-of token"]
->     TOOLS --> SYS["Internal systems"]
->     APP --> OG["Output guardrails: sensitive data filter"]
->     OG --> U
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class GW,IG,OG,RAG,TOOLS new
-> ```
+![Stage 5: the system so far](assets/excalidraw/agent-stage-05.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -273,30 +212,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - **Model router / cascade:** small model for simple tasks, large model for complex ones; escalate when confidence is low.
 
 **The system so far:**
-![[agent-stage-06.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache, keyed by permission scope"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store")]
->     DOCS["Company docs"] --> KB
->     APP --> TOOLS["MCP tools + per-call AuthZ"]
->     TOOLS --> SYS["Internal systems"]
->     APP --> ROUTER["Model router + prompt caching"]
->     ROUTER --> SM["Small model"]
->     ROUTER --> LG["Large model"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class CACHE,ROUTER,SM,LG new
-> ```
+![Stage 6: the system so far](assets/excalidraw/agent-stage-06.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -323,35 +240,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - PII-redacted logs with retention rules.
 
 **The system so far:**
-![[agent-stage-07.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store")]
->     DOCS["Company docs"] --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> SYS["Internal systems"]
->     APP --> ROUTER["Model router"]
->     ROUTER --> SM["Small model"]
->     ROUTER --> LG["Large model"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability: traces, prompts, tool calls, tokens, cost per team"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class OBS,GW new
-> ```
+![Stage 7: the system so far](assets/excalidraw/agent-stage-07.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -378,39 +268,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - **Judged from the user's side:** thumbs up/down, "did this solve it?", escalation rate. Bad answers are fed back into the golden set.
 
 **The system so far:**
-![[agent-stage-08.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store")]
->     DOCS["Company docs"] --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> SYS["Internal systems"]
->     APP --> ROUTER["Model router"]
->     ROUTER --> SM["Small model"]
->     ROUTER --> LG["Large model"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation: golden set, LLM judge, CI regression"]
->     OBS -.->|sampled traces| EVAL
->     U -.->|thumbs up/down| EVAL
->     EVAL -.->|improves| PER
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class EVAL new
-> ```
+![Stage 8: the system so far](assets/excalidraw/agent-stage-08.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -436,40 +295,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - Expire or flag stale sources; never retrieve deprecated docs.
 
 **The system so far:**
-![[agent-stage-09.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline: incremental, owner, expiry"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> SYS["Internal systems"]
->     APP --> ROUTER["Model router"]
->     ROUTER --> SM["Small model"]
->     ROUTER --> LG["Large model"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     EVAL -.-> PER
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class ING,KB new
-> ```
+![Stage 9: the system so far](assets/excalidraw/agent-stage-09.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -496,43 +323,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - Audit trail of every action: who, what, on whose behalf, approved by whom.
 
 **The system so far:**
-![[agent-stage-10.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> HITL{"Risky action?"}
->     HITL -->|no| SYS["Internal systems"]
->     HITL -->|yes| APPROVE["User confirms or dry run"]
->     APPROVE --> SYS
->     APP --> ROUTER["Model router"]
->     ROUTER --> SM["Small model"]
->     ROUTER --> LG["Large model"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     EVAL -.-> PER
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class HITL,APPROVE new
-> ```
+![Stage 10: the system so far](assets/excalidraw/agent-stage-10.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -556,45 +348,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - Graceful degradation: e.g. answer from RAG only when tools are down.
 
 **The system so far:**
-![[agent-stage-11.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> HITL{"Risky action?"}
->     HITL -->|no| SYS["Internal systems"]
->     HITL -->|yes| APPROVE["User confirms"]
->     APPROVE --> SYS
->     APP --> ROUTER["Model router"]
->     ROUTER --> LLMGW["LLM gateway: retries, timeouts, fallback"]
->     LLMGW --> SM["Small model"]
->     LLMGW --> LG["Large model"]
->     LLMGW --> ALT["Backup provider"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     EVAL -.-> PER
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class LLMGW,ALT new
-> ```
+![Stage 11: the system so far](assets/excalidraw/agent-stage-11.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -619,46 +374,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - Clear retention rules and a user-facing "forget this".
 
 **The system so far:**
-![[agent-stage-12.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP <--> MEM["Memory: compaction, scoped per-user memory"]
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> HITL{"Risky action?"}
->     HITL -->|no| SYS["Internal systems"]
->     HITL -->|yes| APPROVE["User confirms"]
->     APPROVE --> SYS
->     APP --> ROUTER["Model router"]
->     ROUTER --> LLMGW["LLM gateway"]
->     LLMGW --> SM["Small model"]
->     LLMGW --> LG["Large model"]
->     LLMGW --> ALT["Backup provider"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     EVAL -.-> PER
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class MEM new
-> ```
+![Stage 12: the system so far](assets/excalidraw/agent-stage-12.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -683,50 +400,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - Approval process for new data sources and tools.
 
 **The system so far:**
-![[agent-stage-13.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP <--> MEM["Memory"]
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> HITL{"Risky action?"}
->     HITL -->|no| SYS["Internal systems"]
->     HITL -->|yes| APPROVE["User confirms"]
->     APPROVE --> SYS
->     APP --> ROUTER["Model router"]
->     ROUTER --> LLMGW["LLM gateway"]
->     LLMGW --> SM["Small model"]
->     LLMGW --> LG["Large model"]
->     LLMGW --> ALT["Backup provider"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     EVAL -.-> PER
->     GOV["Governance: audit log, retention, residency, UU PDP and OJK"]
->     OBS -.-> GOV
->     APPROVE -.-> GOV
->     MEM -.-> GOV
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class GOV new
-> ```
+![Stage 13: the system so far](assets/excalidraw/agent-stage-13.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -754,54 +429,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - A clear owner for each component.
 
 **The system so far:**
-![[agent-stage-14.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["User"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails"]
->     IG --> CACHE{"Semantic cache"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP <--> MEM["Memory"]
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ"]
->     TOOLS --> HITL{"Risky action?"}
->     HITL -->|no| SYS["Internal systems"]
->     HITL -->|yes| APPROVE["User confirms"]
->     APPROVE --> SYS
->     APP --> ROUTER["Model router"]
->     ROUTER --> LLMGW["LLM gateway"]
->     LLMGW --> SM["Small model"]
->     LLMGW --> LG["Large model"]
->     LLMGW --> ALT["Backup provider"]
->     APP --> OG["Output guardrails"]
->     OG --> U
->     OBS["Observability"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     GOV["Governance"]
->     OBS -.-> GOV
->     APPROVE -.-> GOV
->     MEM -.-> GOV
->     CM["Change management: prompts, skills, tools, routing as code"]
->     EVAL -.->|gates rollout| CM
->     CM -.->|versioned release| PER
->     CM -.-> TOOLS
->     CM -.-> ROUTER
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class CM new
-> ```
+![Stage 14: the system so far](assets/excalidraw/agent-stage-14.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 
@@ -827,57 +456,8 @@ The tooling market consolidated hard in 2026. Tool tables in this note reflect w
 - **Closes the loop:** usage → feedback → evals → better agent → more usage.
 
 **The complete system:**
-![[agent-stage-15.excalidraw]]
 
-> [!abstract]- Diagram as text (Mermaid)
-> ```mermaid
-> flowchart TD
->     U["Users via Slack, IDE, Portal"] --> GW["Gateway: SSO, RBAC, quotas"]
->     GW --> IG["Input guardrails: classifier, jailbreak, injection, PII"]
->     IG --> CACHE{"Semantic cache, permission-scoped"}
->     CACHE -->|hit| OG
->     CACHE -->|miss| APP["Agent orchestrator"]
->     PER["Persona and skills"] -.-> APP
->     APP <--> MEM["Memory: compaction, per-user"]
->     APP --> RAG["Retriever + ACL filter"]
->     RAG --> KB[("Vector store + metadata")]
->     DOCS["Company docs"] --> ING["Ingestion pipeline"]
->     ING --> KB
->     APP --> TOOLS["MCP tools + AuthZ, on-behalf-of"]
->     TOOLS --> HITL{"Risky action?"}
->     HITL -->|no| SYS["Internal systems"]
->     HITL -->|yes| APPROVE["User confirms or dry run"]
->     APPROVE --> SYS
->     APP --> ROUTER["Model router + prompt caching"]
->     ROUTER --> LLMGW["LLM gateway: retries, fallback"]
->     LLMGW --> SM["Small model"]
->     LLMGW --> LG["Large model"]
->     LLMGW --> ALT["Backup provider"]
->     APP --> OG["Output guardrails: sensitive data, citations"]
->     OG --> U
->     OBS["Observability: traces, cost per team"]
->     GW -.-> OBS
->     APP -.-> OBS
->     TOOLS -.-> OBS
->     ROUTER -.-> OBS
->     EVAL["Evaluation"]
->     OBS -.-> EVAL
->     U -.->|feedback| EVAL
->     GOV["Governance"]
->     OBS -.-> GOV
->     APPROVE -.-> GOV
->     MEM -.-> GOV
->     CM["Change management"]
->     EVAL -.->|gates rollout| CM
->     CM -.-> PER
->     CM -.-> TOOLS
->     CM -.-> ROUTER
->     ADOPT["Outcome metrics: time saved, tickets deflected"]
->     OBS -.-> ADOPT
->     ADOPT -.->|priorities| EVAL
->     classDef new fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#000
->     class U,ADOPT new
-> ```
+![Stage 15: the complete system](assets/excalidraw/agent-stage-15.excalidraw.svg)
 
 **Tool options** *(as of Nov 2026)*
 

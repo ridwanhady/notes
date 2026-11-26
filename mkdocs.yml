@@ -17,15 +17,8 @@ theme:
       toggle: {icon: material/brightness-4, name: Light mode}
 plugins:
   - search
-  - callouts
 markdown_extensions:
   - tables
   - attr_list
   - md_in_html
-  - admonition
-  - pymdownx.details
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.superfences
