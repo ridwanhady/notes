@@ -1,0 +1,31 @@
+# Static site config. Don't run mkdocs directly: use `make build` / `make serve`,
+# which first stage the vault into build/docs (see scripts/build_site.py).
+site_name: Knowledge Base
+docs_dir: build/docs
+site_dir: site
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+plugins:
+  - search
+  - callouts
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

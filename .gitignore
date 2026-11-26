@@ -1,0 +1,10 @@
+# Obsidian per-device state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
+
+# Static site build
+.venv/
+build/
+site/
+__pycache__/

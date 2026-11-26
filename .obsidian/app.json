@@ -1,0 +1,6 @@
+{
+  "userIgnoreFilters": [
+    "build/",
+    "site/"
+  ]
+}
